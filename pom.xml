@@ -83,6 +83,13 @@
             <scope>provided</scope>
         </dependency>
 
+        <dependency>
+            <groupId>me.isaac</groupId>
+            <artifactId>CustomItems</artifactId>
+            <version>1.0</version>
+            <scope>provided</scope>
+        </dependency>
+
         <!-- Vault -->
         <dependency>
             <groupId>com.github.MilkBowl</groupId>
@@ -190,7 +197,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
-                <version>3.5.1</version>
+                <version>3.5.3</version>
                 <configuration>
                     <relocations>
                         <relocation>
@@ -202,6 +209,7 @@
                             <shadedPattern>net.bestemor.villagermarket.utils.core</shadedPattern>
                         </relocation>
                     </relocations>
+                    <outputFile>C:\Users\Isaac\IdeaProjects\VillagerMarketFork\VillagerMarket.jar</outputFile>
                 </configuration>
                 <executions>
                     <execution>

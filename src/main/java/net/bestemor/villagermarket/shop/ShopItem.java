@@ -6,6 +6,7 @@ import net.bestemor.core.config.VersionUtils;
 import net.bestemor.villagermarket.VMPlugin;
 import net.bestemor.villagermarket.menu.EditItemMenu;
 import net.bestemor.villagermarket.menu.StorageHolder;
+import net.bestemor.villagermarket.utils.CustomItemsSync;
 import net.bestemor.villagermarket.utils.VMUtils;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.ChatColor;
@@ -68,7 +69,7 @@ public class ShopItem {
         this.plugin = plugin;
         this.shop = shop;
         this.slot = slot;
-        this.item = item;
+        this.item = CustomItemsSync.refreshShopTemplateItem(item);
         this.amount = item.getAmount();
     }
 
@@ -77,7 +78,7 @@ public class ShopItem {
         this.shop = shop;
         this.slot = Integer.parseInt(section.getName());
 
-        this.item = section.getItemStack("item");
+        this.item = CustomItemsSync.refreshShopTemplateItem(section.getItemStack("item"));
         if (item == null) {
             throw new NullPointerException("ItemStack is null!");
         }
@@ -380,7 +381,7 @@ public class ShopItem {
         return true;
     }
 
-    private DecimalFormat format = new DecimalFormat("#,##0.##");
+    private DecimalFormat format = new DecimalFormat("#,##0.00");
 
     private List<String> getLore(String path, ItemMode mode, Player p, int amount) {
         String typePath = (isAdmin ? "admin_shop." : "player_shop.");
@@ -416,7 +417,7 @@ public class ShopItem {
                 String currentPrice = ConfigManager.getCurrencyBuilder("%price%")
                         .replace("%price%", placeCurrencySign(format.format(finalPrice)))
                         .build();
-                builder.replace("%price%", "§m" + prePrice + c + " " + currentPrice);
+                builder.replace("%price%", ChatColor.RED.toString() + ChatColor.STRIKETHROUGH + prePrice + c + " " + ChatColor.GREEN + currentPrice);
             } else {
                 builder.replace("%price%", placeCurrencySign(format.format(finalPrice)));
             }

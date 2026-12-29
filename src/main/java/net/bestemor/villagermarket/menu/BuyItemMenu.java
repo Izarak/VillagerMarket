@@ -11,6 +11,7 @@ import net.bestemor.villagermarket.shop.ItemMode;
 import net.bestemor.villagermarket.shop.ShopItem;
 import net.bestemor.villagermarket.shop.VillagerShop;
 import net.bestemor.villagermarket.utils.VMUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -87,6 +88,11 @@ public class BuyItemMenu extends Menu {
     @Override
     protected void onUpdate(MenuContent content) {
         int confirmSlot = ConfigManager.getInt("menus.buy_item.confirm_slot");
+
+        int limit = item.getLimit() - item.getPlayerLimit(player);
+
+        amount = Math.min(amount, Math.max(1, limit));
+
         ItemStack confirmItem = item.getCustomerItem(player, amount, mode);
 
         content.setClickable(confirmSlot, Clickable.of(confirmItem, event -> {
@@ -113,9 +119,9 @@ public class BuyItemMenu extends Menu {
 
     private int getMaxAmount() {
         int maxPurchasable;
-        if (mode == ItemMode.SELL) {
+        if (mode == ItemMode.SELL) { // Buying from player
             maxPurchasable = VMUtils.getAmountInventory(item.getRawItem(), player.getInventory());
-        } else {
+        } else { // Buying from shop
             double balance = VMPlugin.getEconomy().getBalance(player);
             maxPurchasable = (int) Math.floor(balance / item.getBuyPrice(1, false).doubleValue());
             maxPurchasable = Math.min(shop.getAvailable(item), maxPurchasable);
